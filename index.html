@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4A2C18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Flourish Home Bakery – Order Now</title>
+  <style>
+    :root {
+      --bg-cream: #FBF7F0;
+      --card-bg: #FFFFFF;
+      --brown-dark: #4A2C18;
+      --brown-med: #6E472B;
+      --olive: #5C7428;
+      --olive-light: #EEF2E4;
+      --border-soft: #E6DCCD;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--brown-dark);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+
+    header {
+      text-align: center;
+      padding: 26px 18px 22px;
+      background: linear-gradient(180deg, #F5EDE0 0%, var(--bg-cream) 100%);
+      border-bottom: 2px solid var(--border-soft);
+      margin-bottom: 20px;
+    }
+
+    .logo-wrap {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--brown-dark);
+      background: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(74, 44, 24, 0.12);
+    }
+
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .brand-script {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 2.8rem;
+      color: var(--brown-dark);
+      line-height: 1.05;
+    }
+
+    .tagline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--brown-med);
+      margin-top: 4px;
+    }
+
+    .header-desc {
+      max-width: 500px;
+      margin: 8px auto 0;
+      font-size: 0.86rem;
+      color: var(--brown-med);
+    }
+
+    .badge-fresh {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 14px;
+      background-color: var(--olive-light);
+      color: var(--olive);
+      border: 1px solid #C8D4AE;
+      border-radius: 20px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(74, 44, 24, 0.04);
+    }
+
+    .section-banner {
+      background-color: var(--brown-dark);
+      color: #FFFDF9;
+      text-align: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .menu-item:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .item-left { display: flex; align-items: center; gap: 12px; flex: 1; }
+
+    .item-thumb {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
+      background: #F5EDE0;
+    }
+
+    .item-info h3 { font-size: 0.96rem; font-weight: 700; color: var(--brown-dark); }
+    .item-sub { font-size: 0.8rem; color: var(--brown-med); }
+    .item-price { font-weight: 700; color: var(--olive); font-size: 0.92rem; margin-top: 2px; }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 6px;
+      background: var(--brown-dark);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:active { transform: scale(0.95); }
+    .qty-val { min-width: 22px; text-align: center; font-weight: 700; font-size: 0.95rem; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--brown-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #FFFDF9;
+      color: var(--brown-dark);
+      margin-bottom: 12px;
+    }
+
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--olive); }
+
+    .rules-list { list-style: none; font-size: 0.85rem; color: var(--brown-dark); }
+    .rules-list li { padding: 5px 0 5px 18px; position: relative; }
+    .rules-list li::before {
+      content: "•";
+      color: var(--olive);
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: absolute;
+      left: 0;
+      top: 1px;
+    }
+
+    .jazzcash-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--olive-light);
+      border-left: 4px solid var(--olive);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-btn {
+      background: var(--olive);
+      color: #fff;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .summary-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 0.92rem; }
+    .summary-total {
+      border-top: 2px solid var(--border-soft);
+      margin-top: 8px;
+      padding-top: 10px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--brown-dark);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--olive);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      box-shadow: 0 4px 12px rgba(92, 116, 40, 0.25);
+    }
+
+    .btn-primary:hover { background-color: #4D6220; }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      color: var(--brown-med);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    details.owner-panel {
+      margin-top: 26px;
+      background: #F4EDE2;
+      border: 1px dashed var(--brown-med);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    details.owner-panel summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--brown-dark);
+      font-size: 0.92rem;
+    }
+
+    .embed-grid { margin-top: 14px; display: grid; grid-template-columns: 1fr; gap: 8px; }
+
+    .footer-bar {
+      display: block;
+      text-align: center;
+      background: var(--olive);
+      color: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-wrap">
+      <img id="brandLogo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23FBF7F0'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='32' fill='%234A2C18'>Flourish</text></svg>" alt="Flourish Home Bakery Logo" />
+    </div>
+    <div class="brand-script">Flourish</div>
+    <div class="tagline">Freshness That Makes You Flourish</div>
+    <p class="header-desc">Homemade, freshly prepared sweet &amp; savoury bakes with zero preservatives — pre-order 24 hours in advance for delivery or self-pickup.</p>
+    <div class="badge-fresh">Homemade • Freshly Prepared • Zero Preservatives</div>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <div class="section-banner">Your Details</div>
+      <label for="custName">Your Name *</label>
+      <input type="text" id="custName" placeholder="Enter your full name" required />
+
+      <label for="custPhone">Your Phone / WhatsApp Number *</label>
+      <input type="tel" id="custPhone" placeholder="e.g. 0300-1234567" required />
+    </div>
+
+    <div class="card">
+      <div class="section-banner">Sweet Treats</div>
+      <div id="sweetMenu"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-banner">Savoury Favourites</div>
+      <div id="savouryMenu"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-banner">Delivery &amp; Pickup</div>
+      <label for="orderType">Order Method</label>
+      <select id="orderType" onchange="toggleAddress()">
+        <option value="Delivery">Home Delivery (Standard delivery charges apply separately)</option>
+        <option value="Self-Pickup">Self-Pickup (Location shared via WhatsApp)</option>
+      </select>
+
+      <div id="addressWrap">
+        <label for="custAddress">Delivery Address *</label>
+        <textarea id="custAddress" rows="2" placeholder="House #, Street, Area / Sector"></textarea>
+      </div>
+
+      <label for="deliveryDate">Preferred Date &amp; Time (Min. 24 Hours Advance)</label>
+      <input type="text" id="deliveryDate" placeholder="e.g. Tomorrow at 5:00 PM" />
+
+      <label for="orderNote">Special Note (Optional)</label>
+      <input type="text" id="orderNote" placeholder="Any custom instructions..." />
+    </div>
+
+    <div class="card">
+      <div class="section-banner">Ordering &amp; Delivery Information</div>
+      <ul class="rules-list">
+        <li><strong>PRE-ORDERS:</strong> All orders must be placed at least <strong>24 HOURS IN ADVANCE</strong>.</li>
+        <li><strong>DELIVERY:</strong> Standard delivery charges apply separately (confirmed on WhatsApp).</li>
+        <li><strong>SELF-PICKUP:</strong> Available via WhatsApp location sharing and coordination.</li>
+        <li><strong>ADVANCE PAYMENT:</strong> Required to confirm all orders via JazzCash to <strong>0321-3309480</strong>.</li>
+        <li><strong>CONFIRMATION:</strong> Send your payment screenshot on WhatsApp to <strong>0321-3309480</strong>.</li>
+        <li><strong>ORDER CONFIRMATION:</strong> Confirmed delivery or pickup time will be communicated via WhatsApp after payment.</li>
+      </ul>
+      <div class="jazzcash-box">
+        <span><strong>JazzCash / WhatsApp:</strong> 0321-3309480</span>
+        <button type="button" class="copy-btn" onclick="copyNumber()">Copy Number</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-banner">Order Summary</div>
+      <div id="summaryContent">
+        <p style="color: var(--brown-med); font-size: 0.9rem;">Select items from the menu above to see your order summary.</p>
+      </div>
+      <button type="button" class="btn-primary" onclick="sendWhatsAppOrder()">📱 Send Order on WhatsApp</button>
+      <button type="button" class="btn-secondary" onclick="resetOrder()">Reset Order</button>
+    </div>
+
+    <div class="footer-bar">Order via WhatsApp / JazzCash: 0321-3309480</div>
+
+    <details class="owner-panel">
+      <summary>📷 Owner Tool: Embed Flourish Logo &amp; Real Product Photos</summary>
+      <p style="font-size: 0.82rem; color: var(--brown-med); margin-top: 8px;">
+        Select your circular logo and real food photos below. They will be auto-cropped, compressed, and embedded into a single <strong>index.html</strong> file ready to upload to GitHub!
+      </p>
+      <div class="embed-grid" id="embedInputs"></div>
+      <button type="button" class="btn-primary" style="margin-top: 14px;" onclick="downloadReadyHTML()">⬇ Download Ready index.html</button>
+    </details>
+
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "923213309480";
+
+    function makePlaceholder(label) {
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='#F5EDE0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='13' fill='#4A2C18'>${label}</text></svg>`
+      );
+    }
+
+    const MENU_ITEMS = [
+      { id: "vanilla_muffins", category: "sweet", name: "Vanilla Muffins", sub: "6 pieces per pack", price: 325, img: makePlaceholder("Vanilla Muffins") },
+      { id: "caramel_muffins", category: "sweet", name: "Vanilla Caramel Muffins", sub: "6 pieces per pack", price: 330, img: makePlaceholder("Caramel Muffins") },
+      { id: "choco_muffins", category: "sweet", name: "Chocolate Muffins", sub: "6 pieces per pack", price: 380, img: makePlaceholder("Choco Muffins") },
+      { id: "simple_teacake", category: "sweet", name: "Simple Tea Cake", sub: "Freshly baked", price: 330, img: makePlaceholder("Tea Cake") },
+      { id: "lemon_teacake", category: "sweet", name: "Lemon Butter Tea Cake", sub: "Zesty & rich", price: 620, img: makePlaceholder("Lemon Cake") },
+      { id: "fudge_brownies", category: "sweet", name: "Chocolate Fudge Brownies", sub: "9 pieces box", price: 1300, img: makePlaceholder("Brownies") },
+      { id: "chicken_bread_single", category: "savoury", name: "Chicken Bread – Single", sub: "Fresh savoury bake", price: 220, img: makePlaceholder("Chicken Bread") },
+      { id: "chicken_bread_double", category: "savoury", name: "Chicken Bread – Double", sub: "Double portion", price: 420, img: makePlaceholder("Double Bread") },
+      { id: "sandwich_single", category: "savoury", name: "Chicken Spread Sandwich – Single", sub: "Creamy chicken filling", price: 90, img: makePlaceholder("Sandwich") },
+      { id: "sandwich_double", category: "savoury", name: "Chicken Spread Sandwich – Double", sub: "2 sandwiches", price: 180, img: makePlaceholder("2x Sandwich") }
+    ];
+
+    const cart = {};
+    MENU_ITEMS.forEach(item => cart[item.id] = 0);
+
+    function renderMenus() {
+      const sweetContainer = document.getElementById("sweetMenu");
+      const savouryContainer = document.getElementById("savouryMenu");
+      sweetContainer.innerHTML = "";
+      savouryContainer.innerHTML = "";
+
+      MENU_ITEMS.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "menu-item";
+        row.innerHTML = `
+          <div class="item-left">
+            <img id="img_${item.id}" class="item-thumb" src="${item.img}" alt="${item.name}" />
+            <div class="item-info">
+              <h3>${item.name}</h3>
+              <div class="item-sub">${item.sub}</div>
+              <div class="item-price">PKR ${item.price.toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="qty-control">
+            <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+            <span class="qty-val" id="qty_${item.id}">${cart[item.id]}</span>
+            <button type="button" class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+          </div>
+        `;
+        if (item.category === "sweet") {
+          sweetContainer.appendChild(row);
+        } else {
+          savouryContainer.appendChild(row);
+        }
+      });
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = Math.max(0, cart[id] + delta);
+      document.getElementById(`qty_${id}`).textContent = cart[id];
+      renderSummary();
+    }
+
+    function toggleAddress() {
+      const type = document.getElementById("orderType").value;
+      document.getElementById("addressWrap").style.display = type === "Delivery" ? "block" : "none";
+    }
+
+    function copyNumber() {
+      navigator.clipboard.writeText("03213309480");
+      alert("JazzCash / WhatsApp number (0321-3309480) copied!");
+    }
+
+    function renderSummary() {
+      const summaryEl = document.getElementById("summaryContent");
+      const selected = MENU_ITEMS.filter(item => cart[item.id] > 0);
+
+      if (selected.length === 0) {
+        summaryEl.innerHTML = `<p style="color: var(--brown-med); font-size: 0.9rem;">Select items from the menu above to see your order summary.</p>`;
+        return;
+      }
+
+      let subtotal = 0;
+      let html = "";
+
+      selected.forEach(item => {
+        const lineTotal = item.price * cart[item.id];
+        subtotal += lineTotal;
+        html += `
+          <div class="summary-row">
+            <span>${item.name} × ${cart[item.id]}</span>
+            <span>PKR ${lineTotal.toLocaleString()}</span>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="summary-row summary-total">
+          <span>Items Subtotal</span>
+          <span>PKR ${subtotal.toLocaleString()}</span>
+        </div>
+        <div style="font-size: 0.8rem; color: var(--olive); margin-top: 6px;">
+          * Standard delivery charges apply separately (if delivery).
+        </div>
+      `;
+
+      summaryEl.innerHTML = html;
+    }
+
+    function sendWhatsAppOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const orderType = document.getElementById("orderType").value;
+      const address = document.getElementById("custAddress").value.trim();
+      const deliveryDate = document.getElementById("deliveryDate").value.trim();
+      const note = document.getElementById("orderNote").value.trim();
+
+      const selected = MENU_ITEMS.filter(item => cart[item.id] > 0);
+
+      if (!name || !phone) {
+        alert("Please enter your Name and Phone number.");
+        return;
+      }
+      if (selected.length === 0) {
+        alert("Please select at least one item from the menu.");
+        return;
+      }
+      if (orderType === "Delivery" && !address) {
+        alert("Please enter your delivery address.");
+        return;
+      }
+
+      let subtotal = 0;
+      let lines = [
+        `*NEW ORDER – FLOURISH HOME BAKERY*`,
+        `Freshness That Makes You Flourish`,
+        `--------------------------------`,
+        `*Customer:* ${name}`,
+        `*Phone:* ${phone}`,
+        `*Method:* ${orderType}`
+      ];
+
+      if (orderType === "Delivery") lines.push(`*Address:* ${address}`);
+      if (deliveryDate) lines.push(`*Preferred Date/Time:* ${deliveryDate}`);
+
+      lines.push(`--------------------------------`, `*ORDER ITEMS:*`);
+
+      selected.forEach(item => {
+        const lineTotal = item.price * cart[item.id];
+        subtotal += lineTotal;
+        lines.push(`• ${item.name} (${item.sub}) × ${cart[item.id]} = PKR ${lineTotal.toLocaleString()}`);
+      });
+
+      lines.push(`--------------------------------`);
+      lines.push(`*Items Subtotal:* PKR ${subtotal.toLocaleString()}`);
+      if (orderType === "Delivery") lines.push(`*Delivery Charges:* To be confirmed separately`);
+      if (note) lines.push(`*Note:* ${note}`);
+      lines.push(`--------------------------------`);
+      lines.push(`_I understand 24-hour advance notice & advance JazzCash payment (0321-3309480) are required to confirm my order._`);
+
+      const msg = encodeURIComponent(lines.join("\n"));
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function resetOrder() {
+      MENU_ITEMS.forEach(item => {
+        cart[item.id] = 0;
+        document.getElementById(`qty_${item.id}`).textContent = "0";
+      });
+      document.getElementById("orderNote").value = "";
+      renderSummary();
+    }
+
+    function initEmbedder() {
+      const container = document.getElementById("embedInputs");
+      const fields = [
+        { targetId: "brandLogo", label: "Flourish Circular Logo", size: 300 },
+        ...MENU_ITEMS.map(item => ({ targetId: `img_${item.id}`, label: `${item.name} Photo`, size: 220 }))
+      ];
+
+      fields.forEach(f => {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = `
+          <label style="margin-bottom:2px; font-size:0.82rem;">${f.label}</label>
+          <input type="file" accept="image/*" style="margin-bottom:6px; padding:6px;" onchange="compressAndSet(event, '${f.targetId}', ${f.size})" />
+        `;
+        container.appendChild(wrap);
+      });
+    }
+
+    function compressAndSet(event, targetId, maxSize) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          canvas.width = maxSize;
+          canvas.height = maxSize;
+          const ctx = canvas.getContext("2d");
+
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, maxSize, maxSize);
+          document.getElementById(targetId).src = canvas.toDataURL("image/jpeg", 0.82);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadReadyHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll("input[type='text'], input[type='tel'], textarea").forEach(el => el.value = "");
+      clone.querySelectorAll(".qty-val").forEach(el => el.textContent = "0");
+      clone.querySelector("details.owner-panel").removeAttribute("open");
+
+      const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    renderMenus();
+    initEmbedder();
+  </script>
+</body>
+</html>
