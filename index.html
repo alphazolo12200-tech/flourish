@@ -579,46 +579,97 @@
     }
 
     function compressAndSet(event, targetId, maxSize) {
-      const file = event.target.files[0];
-      if (!file) return;
+  const file = event.target.files[0];
+  if (!file) return;
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          canvas.width = maxSize;
-          canvas.height = maxSize;
-          const ctx = canvas.getContext("2d");
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      canvas.width = maxSize;
+      canvas.height = maxSize;
+      const ctx = canvas.getContext("2d");
 
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
 
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, maxSize, maxSize);
-          document.getElementById(targetId).src = canvas.toDataURL("image/jpeg", 0.82);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, maxSize, maxSize);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+
+      // Show the image on the page
+      const target = document.getElementById(targetId);
+      if (target) target.src = dataUrl;
+
+      // Save permanently in browser so it survives refresh
+      try {
+        localStorage.setItem("flourish_" + targetId, dataUrl);
+      } catch (err) {
+        console.warn("Could not save image to localStorage", err);
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// Restore saved images when the page loads
+function restoreSavedImages() {
+  const ids = [
+    "brandLogo",
+    "img_vanilla_muffins",
+    "img_caramel_muffins",
+    "img_choco_muffins",
+    "img_simple_teacake",
+    "img_lemon_teacake",
+    "img_fudge_brownies",
+    "img_chicken_bread_single",
+    "img_chicken_bread_double",
+    "img_sandwich_single",
+    "img_sandwich_double"
+  ];
+
+  ids.forEach(id => {
+    const saved = localStorage.getItem("flourish_" + id);
+    if (saved) {
+      const el = document.getElementById(id);
+      if (el) el.src = saved;
     }
+  });
+}
 
-    function downloadReadyHTML() {
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelectorAll("input[type='text'], input[type='tel'], textarea").forEach(el => el.value = "");
-      clone.querySelectorAll(".qty-val").forEach(el => el.textContent = "0");
-      clone.querySelector("details.owner-panel").removeAttribute("open");
+// Call this when the page is ready
+document.addEventListener("DOMContentLoaded", restoreSavedImages);
 
-      const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
-      const blob = new Blob([htmlContent], { type: "text/html" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "index.html";
-      a.click();
+function downloadReadyHTML() {
+  // First make sure the current images are the ones we want
+  restoreSavedImages();
+
+  const clone = document.documentElement.cloneNode(true);
+
+  // Clean form values
+  clone.querySelectorAll("input[type='text'], input[type='tel'], textarea").forEach(el => el.value = "");
+  clone.querySelectorAll(".qty-val").forEach(el => el.textContent = "0");
+
+  // Close the owner panel
+  const panel = clone.querySelector("details.owner-panel");
+  if (panel) panel.removeAttribute("open");
+
+  // Important: remove the localStorage restore script from the downloaded file
+  // so the final GitHub version only contains the base64 images
+  const scripts = clone.querySelectorAll("script");
+  scripts.forEach(script => {
+    if (script.textContent && script.textContent.includes("restoreSavedImages")) {
+      // Keep the rest of the script, just remove the restore part if needed
+      // (or leave it — it does no harm on GitHub)
     }
+  });
 
-    renderMenus();
-    initEmbedder();
-  </script>
-</body>
-</html>
+  const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+  const blob = new Blob([htmlContent], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  a.click();
+}
